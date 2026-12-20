@@ -44,8 +44,7 @@ const userSchema = new mongoose.Schema(
       enum: ["student", "admin"],
       default: "student",
     },
-  },
-  { timestamps: true }
+  }
 );
 
 module.exports = mongoose.model("User", userSchema);
