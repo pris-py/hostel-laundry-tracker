@@ -17,7 +17,6 @@ app.use(cors());  //lets a different website call your API
 
 app.use("/api/auth", authRoutes);
 app.use("/api/schedules", scheduleRoutes);
-app.use("/api/schedules", scheduleRoutes);
 app.use("/api/submissions", submissionRoutes);
 
 

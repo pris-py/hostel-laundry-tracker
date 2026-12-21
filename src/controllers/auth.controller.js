@@ -84,4 +84,10 @@ async function logoutUser(req, res) {
   res.status(200).json({ message: "user logged out successfully" });
 }
 
-module.exports = { registerUser, loginUser, logoutUser };
+async function getMe(req, res) {
+  const user = await userModel.findById(req.user.id);
+
+  res.status(200).json({ user });
+}
+
+module.exports = { registerUser, loginUser, logoutUser,getMe };
