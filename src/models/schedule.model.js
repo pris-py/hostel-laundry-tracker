@@ -5,10 +5,6 @@ const scheduleSchema = new mongoose.Schema({
     type: Date,
     required: true,
   },
-  deadline: {
-    type: Date,
-    required: true,
-  },
   isActive: {
     type: Boolean,
     default: true,

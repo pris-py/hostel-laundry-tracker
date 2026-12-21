@@ -8,11 +8,6 @@ async function createSubmission(req, res) {
   if (!scheduleDoc || !scheduleDoc.isActive) {
     return res.status(404).json({ message: "schedule not found" });
   }
-
-  if (new Date() > scheduleDoc.deadline) {
-    return res.status(400).json({ message: "submission deadline has passed" });
-  }
-
   const alreadySubmitted = await submissionModel.findOne({
     student: req.user.id,
     schedule,

@@ -1,9 +1,9 @@
 const scheduleModel = require("../models/schedule.model");
 
 async function createSchedule(req, res) {
-  const { laundryDate, deadline } = req.body;
+  const { laundryDate } = req.body;
 
-  const schedule = await scheduleModel.create({ laundryDate, deadline });
+  const schedule = await scheduleModel.create({ laundryDate });
 
   res.status(201).json({
     message: "schedule created successfully",
@@ -19,11 +19,11 @@ async function getSchedules(req, res) {
 
 async function updateSchedule(req, res) {
   const { id } = req.params;
-  const { laundryDate, deadline, isActive } = req.body;
+  const { laundryDate, isActive } = req.body;
 
   const schedule = await scheduleModel.findByIdAndUpdate(
     id,
-    { laundryDate, deadline, isActive },
+    { laundryDate,isActive },
     { new: true }
   );
 
