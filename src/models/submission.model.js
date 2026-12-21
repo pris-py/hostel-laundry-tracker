@@ -26,10 +26,6 @@ const submissionSchema = new mongoose.Schema({
     default: 0,
     min: 0,
   },
-  instructions: {
-    type: String,
-    trim: true,
-  },
   status: {
     type: String,
     enum: ["submitted", "collected", "washing", "ready", "delivered", "rejected"],

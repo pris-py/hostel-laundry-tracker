@@ -2,7 +2,7 @@ const submissionModel = require("../models/submission.model");
 const scheduleModel = require("../models/schedule.model");
 
 async function createSubmission(req, res) {
-  const { schedule, tops, bottoms, others, instructions } = req.body;
+  const { schedule, tops, bottoms, others } = req.body;
 
   const scheduleDoc = await scheduleModel.findById(schedule);
   if (!scheduleDoc || !scheduleDoc.isActive) {
@@ -22,7 +22,6 @@ async function createSubmission(req, res) {
     tops,
     bottoms,
     others,
-    instructions,
   });
 
   res.status(201).json({
