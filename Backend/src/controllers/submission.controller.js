@@ -1,5 +1,6 @@
 const submissionModel = require("../models/submission.model");
 const scheduleModel = require("../models/schedule.model");
+const userModel = require("../models/user.model");
 
 async function createSubmission(req, res) {
   const { schedule, tops, bottoms, others } = req.body;
