@@ -1,39 +1,45 @@
-const submissionModel = require("../models/submission.model");
-const scheduleModel = require("../models/schedule.model");
+const mongoose = require("mongoose");
 
-async function createSubmission(req, res) {
-  const { schedule, tops, bottoms, others, instructions } = req.body;
+const submissionSchema = new mongoose.Schema({
+  student: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  },
+  schedule: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Schedule",
+    required: true,
+  },
+  tops: {
+    type: Number,
+    default: 0,
+    min: 0,
+  },
+  bottoms: {
+    type: Number,
+    default: 0,
+    min: 0,
+  },
+  others: {
+    type: Number,
+    default: 0,
+    min: 0,
+  },
+  instructions: {
+    type: String,
+    trim: true,
+  },
+  status: {
+    type: String,
+    enum: ["submitted", "collected", "washing", "ready", "delivered", "rejected"],
+    default: "submitted",
+  },
+  rejectionReason: {
+    type: String,
+    trim: true,
+  },
+});
 
-  const scheduleDoc = await scheduleModel.findById(schedule);
-  if (!scheduleDoc || !scheduleDoc.isActive) {
-    return res.status(404).json({ message: "schedule not found" });
-  }
-
-  if (new Date() > scheduleDoc.deadline) {
-    return res.status(400).json({ message: "submission deadline has passed" });
-  }
-
-  const alreadySubmitted = await submissionModel.findOne({
-    student: req.user.id,
-    schedule,
-  });
-  if (alreadySubmitted) {
-    return res.status(409).json({ message: "already submitted for this day" });
-  }
-
-  const submission = await submissionModel.create({
-    student: req.user.id,
-    schedule,
-    tops,
-    bottoms,
-    others,
-    instructions,
-  });
-
-  res.status(201).json({
-    message: "clothes submitted successfully",
-    submission,
-  });
-}
-
-module.exports = { createSubmission };
+const submissionModel = mongoose.model("Submission", submissionSchema);
+module.exports = submissionModel;
