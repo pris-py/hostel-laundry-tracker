@@ -41,4 +41,3 @@ async function getMySubmissions(req, res) {
 }
 
 module.exports = { createSubmission, getMySubmissions };
-module.exports = { createSubmission, getMySubmission};
