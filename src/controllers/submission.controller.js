@@ -31,4 +31,14 @@ async function createSubmission(req, res) {
   });
 }
 
-module.exports = { createSubmission };
+async function getMySubmissions(req, res) {
+  const submissions = await submissionModel
+    .find({ student: req.user.id })
+    .populate("schedule")
+    .sort({ _id: -1 });
+
+  res.status(200).json({ submissions });
+}
+
+module.exports = { createSubmission, getMySubmissions };
+module.exports = { createSubmission, getMySubmission};
